@@ -1,0 +1,63 @@
+{
+  "name": "gestion-factures",
+  "version": "1.0.0",
+  "description": "Application de gestion de factures et devis (Electron + React + Node).",
+  "author": "Ton Nom",
+  "private": true,
+  "type": "commonjs",
+  "main": "electron/electron.js",
+  "scripts": {
+    "server": "npm --prefix backend run dev",
+    "client": "npm --prefix frontend run dev",
+    "dev": "concurrently \"npm run server\" \"npm run client\"",
+    "electron": "wait-on http://localhost:5173 && electron .",
+    "start": "concurrently \"npm run dev\" \"npm run electron\"",
+    "build:ui": "npm --prefix frontend run build",
+    "build:win": "npm run build:ui && electron-builder build --win",
+    "release:win": "npm run build:ui && electron-builder --win --publish always"
+  },
+  "dependencies": {
+    "electron-updater": "^6.6.2",
+    "pdfkit": "^0.17.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "electron": "^37.2.4",
+    "electron-builder": "^24.13.3",
+    "wait-on": "^8.0.0"
+  },
+  "build": {
+    "appId": "com.tonnom.gestionfactures",
+    "productName": "Gestion Factures",
+    "files": [
+      "electron/**",
+      "frontend/dist/**",
+      "package.json"
+    ],
+    "extraResources": [
+      { "from": "backend", "to": "backend" }
+    ],
+    "asar": true,
+    "compression": "store",
+    "win": {
+      "target": "nsis",
+      "artifactName": "Gestion-Factures-${version}-Setup.${ext}"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Gestion Factures",
+      "useZip": true,
+      "preCompressedFileExtensions": [
+        "zip","7z","rar","jpg","jpeg","png","gif","webp",
+        "mp4","m4v","mkv","webm","mp3","ogg","wav",
+        "woff","woff2"
+      ]
+    },
+    "publish": [
+      { "provider": "github", "owner": "TON_UTILISATEUR_GITHUB", "repo": "TON_REPO_GITHUB" }
+    ]
+  }
+}

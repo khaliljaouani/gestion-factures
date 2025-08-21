@@ -1,0 +1,5 @@
+**/*.map
+**/*.md
+backend/logs/**
+backend/node_modules/.cache/**
+frontend/node_modules/**
